@@ -15,7 +15,7 @@ int main(void)
 
     Cell **grid = createRandomGrid();
     if (grid == NULL) {
-        fprintf(stderr, "Erreur : impossible d'allouer la grille.\n");
+        fprintf(stderr, "ERROR : impossible d'allouer la grille.\n");
         return EXIT_FAILURE;
     }
 
