@@ -20,6 +20,7 @@ void printGrid(Cell **grid, int generation)
         }
         printf("\n");
     }
+    printf("Population : %d cellules\n", countAliveCells(grid));
 }
 
 void printMenu(void)
@@ -27,6 +28,7 @@ void printMenu(void)
     printf("\n");
     printf("1 - Génération suivante\n");
     printf("5 - Paramètres\n");
+    printf("2 - Avancer de N générations\n");
     printf("0 - Quitter\n");
 }
 
