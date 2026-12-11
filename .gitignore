@@ -5,6 +5,10 @@
 gameoflife
 test_rules
 
+# Sauvegardes du jeu
+saves/*
+!saves/.gitkeep
+
 # Debug
 *.dSYM/
 

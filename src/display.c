@@ -22,6 +22,7 @@ void printMenu(void)
 {
     printf("\n");
     printf("1 - Génération suivante\n");
+    printf("3 - Sauvegarder la grille\n");
     printf("0 - Quitter\n");
 }
 
@@ -44,4 +45,18 @@ int askInt(const char *question)
         }
         printf("Saisie invalide, veuillez entrer un nombre.\n");
     }
+}
+
+void askString(const char *question, char *buffer, size_t size)
+{
+    if (buffer == NULL || size == 0) {
+        return;
+    }
+
+    printf("%s", question);
+    if (fgets(buffer, (int) size, stdin) == NULL) {
+        buffer[0] = '\0';
+        return;
+    }
+    buffer[strcspn(buffer, "\n")] = '\0';
 }
