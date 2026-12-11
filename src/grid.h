@@ -16,6 +16,9 @@ Cell **createEmptyGrid(void);
 /* Alloue une grille remplie aléatoirement (1 chance sur 2 d'être vivante). NULL si échec. */
 Cell **createRandomGrid(void);
 
+/* Alloue une grille aléatoire avec `percent` % de cellules vivantes (0 à 100). NULL si échec. */
+Cell **createRandomGridWithDensity(int percent);
+
 /* Alloue une copie de la grille source. NULL si échec. */
 Cell **copyGrid(Cell **source);
 
