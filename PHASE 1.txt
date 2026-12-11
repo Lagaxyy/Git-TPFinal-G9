@@ -1,0 +1,23 @@
+PHASE 1 : 
+
+make run fonctionne
+make test ne fonctionne pas et affiche 4 erreurs : 
+ OK    une cellule morte avec 3 voisines naît
+  OK    une cellule morte avec 2 voisines reste morte
+  OK    une cellule vivante avec 2 voisines survit
+  OK    une cellule vivante avec 3 voisines survit
+  OK    une cellule vivante avec 1 voisine meurt
+  OK    une cellule vivante avec 4 voisines meurt
+countNeighboursAlive
+  ECHEC le centre du clignotant a 2 voisines
+  ECHEC l'extrémité du clignotant a 1 voisine
+  OK    la case au-dessus du centre a 3 voisines
+  OK    un coin vide a 0 voisine
+nextGeneration
+  ECHEC le clignotant horizontal devient vertical
+  ECHEC puis redevient horizontal
+
+________________________________________________
+
+
+
