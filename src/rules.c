@@ -9,23 +9,40 @@
 
 #include <stddef.h>
 #include "rules.h"
+#include "settings.h"
 
 int countNeighboursAlive(Cell **grid, int row, int col)
 {
     int count = 0;
+    int toroidal = getSettings()->toroidal;
 
     /*
-     * On parcourt le carré 3x3 centré sur la cellule :
+     * On parcourt les 8 voisines autour de la cellule :
      *   (-1,-1) (-1,0) (-1,+1)
      *   ( 0,-1)   X    ( 0,+1)
      *   (+1,-1) (+1,0) (+1,+1)
+     *
+     * En mode torique, les indices sortent du plateau puis sont ramenés
+     * dans [0, GRID_SIZE - 1] : la grille se referme sur elle-même.
      */
-    for (int i = row - 1; i <= row + 1; i++) {
-        for (int j = col - 1; j <= col + 1; j++) {
-            if (i >= 0 && j >= 0 && i < GRID_SIZE && j < GRID_SIZE) {
-                if (grid[i][j].status == ALIVE) {
-                    count++;
-                }
+    for (int di = -1; di <= 1; di++) {
+        for (int dj = -1; dj <= 1; dj++) {
+            if (di == 0 && dj == 0) {
+                continue;
+            }
+
+            int i = row + di;
+            int j = col + dj;
+
+            if (toroidal) {
+                i = (i + GRID_SIZE) % GRID_SIZE;
+                j = (j + GRID_SIZE) % GRID_SIZE;
+            } else if (i < 0 || j < 0 || i >= GRID_SIZE || j >= GRID_SIZE) {
+                continue;
+            }
+
+            if (grid[i][j].status == ALIVE) {
+                count++;
             }
         }
     }

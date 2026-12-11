@@ -6,6 +6,7 @@
 #include <stdlib.h>
 #include "../src/grid.h"
 #include "../src/rules.h"
+#include "../src/settings.h"
 
 static int failures = 0;
 
@@ -51,6 +52,37 @@ static void testCountNeighbours(void)
     freeGrid(grid);
 }
 
+static void testCountNeighboursToroidal(void)
+{
+    printf("countNeighboursAlive (bords toriques)\n");
+
+    Settings *settings = getSettings();
+    int savedToroidal = settings->toroidal;
+
+    Cell **grid = createEmptyGrid();
+    /* Toutes les voisines du coin (0, 0), y compris celles qui ne sont
+       atteignables que par le repliement des bords. */
+    grid[GRID_SIZE - 1][GRID_SIZE - 1].status = ALIVE;
+    grid[GRID_SIZE - 1][0].status = ALIVE;
+    grid[GRID_SIZE - 1][1].status = ALIVE;
+    grid[0][GRID_SIZE - 1].status = ALIVE;
+    grid[0][1].status = ALIVE;
+    grid[1][GRID_SIZE - 1].status = ALIVE;
+    grid[1][0].status = ALIVE;
+    grid[1][1].status = ALIVE;
+
+    settings->toroidal = 1;
+    CHECK(countNeighboursAlive(grid, 0, 0) == 8,
+          "un coin entouré sur ses 8 cases a 8 voisines en mode torique");
+
+    settings->toroidal = 0;
+    CHECK(countNeighboursAlive(grid, 0, 0) == 3,
+          "les mêmes cellules ne donnent que 3 voisines sans bords toriques");
+
+    settings->toroidal = savedToroidal;
+    freeGrid(grid);
+}
+
 static void testBlinker(void)
 {
     printf("nextGeneration\n");
@@ -72,6 +104,7 @@ int main(void)
 {
     testNextState();
     testCountNeighbours();
+    testCountNeighboursToroidal();
     testBlinker();
 
     if (failures > 0) {

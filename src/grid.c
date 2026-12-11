@@ -4,6 +4,7 @@
 
 #include <stdlib.h>
 #include "grid.h"
+#include "settings.h"
 
 Cell **createEmptyGrid(void)
 {
@@ -31,6 +32,18 @@ Cell **createEmptyGrid(void)
 
 Cell **createRandomGrid(void)
 {
+    return createRandomGridWithDensity(DEFAULT_DENSITY);
+}
+
+Cell **createRandomGridWithDensity(int percent)
+{
+    if (percent < 0) {
+        percent = 0;
+    }
+    if (percent > 100) {
+        percent = 100;
+    }
+
     Cell **grid = createEmptyGrid();
     if (grid == NULL) {
         return NULL;
@@ -38,7 +51,7 @@ Cell **createRandomGrid(void)
 
     for (int i = 0; i < GRID_SIZE; i++) {
         for (int j = 0; j < GRID_SIZE; j++) {
-            grid[i][j].status = rand() % 2;
+            grid[i][j].status = (rand() % 100 < percent) ? ALIVE : DEAD;
         }
     }
     return grid;
