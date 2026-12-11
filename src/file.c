@@ -39,3 +39,65 @@ int saveGrid(Cell **grid, const char *name)
     }
     return 0;
 }
+
+static int loadLine(FILE *file, Cell **grid, int row)
+{
+    for (int column = 0; column < GRID_SIZE; column++) {
+        int character = fgetc(file);
+        if (character == FILE_SYMBOL_ALIVE) {
+            grid[row][column].status = ALIVE;
+        } else if (character == FILE_SYMBOL_DEAD) {
+            grid[row][column].status = DEAD;
+        } else {
+            return -1;
+        }
+    }
+
+    int character = fgetc(file);
+    if (character == '\r') {
+        character = fgetc(file);
+    }
+    if (character == '\n') {
+        return 0;
+    }
+    if (character == EOF && row == GRID_SIZE - 1 && !ferror(file)) {
+        return 0;
+    }
+    return -1;
+}
+
+Cell **loadGrid(const char *path)
+{
+    if (path == NULL || path[0] == '\0') {
+        return NULL;
+    }
+
+    FILE *file = fopen(path, "r");
+    if (file == NULL) {
+        return NULL;
+    }
+
+    Cell **grid = createEmptyGrid();
+    if (grid == NULL) {
+        fclose(file);
+        return NULL;
+    }
+
+    for (int row = 0; row < GRID_SIZE; row++) {
+        if (loadLine(file, grid, row) != 0) {
+            freeGrid(grid);
+            fclose(file);
+            return NULL;
+        }
+    }
+
+    int extra = fgetc(file);
+    if (extra != EOF || ferror(file)) {
+        freeGrid(grid);
+        fclose(file);
+        return NULL;
+    }
+
+    fclose(file);
+    return grid;
+}

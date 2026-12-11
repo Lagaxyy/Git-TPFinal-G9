@@ -8,5 +8,6 @@
 #define FILE_SYMBOL_DEAD '.'
 
 int saveGrid(Cell **grid, const char *name);
+Cell **loadGrid(const char *path);
 
 #endif
